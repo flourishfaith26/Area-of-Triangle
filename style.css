@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Override inline beige background */
+body {
+    background-color: #d1d5db !important; 
+    background-image: radial-gradient(#9ca3af 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Target the main wrapping div to act as the calculator chassis */
+body > div:first-of-type {
+    background: linear-gradient(180deg, #3d4247 0%, #1e1f22 100%);
+    border-radius: 12px;
+    padding: 30px 25px;
+    box-shadow: 
+        inset 0 1px 1px rgba(255,255,255,0.1),
+        inset 0 -2px 5px rgba(0,0,0,0.5),
+        0 15px 30px rgba(0,0,0,0.5),
+        0 5px 15px rgba(0,0,0,0.3);
+    border: 1px solid #141517;
+    width: 320px;
+    position: relative;
+}
+
+/* Magic: Create a solar panel using the ::before pseudo-element */
+body > div:first-of-type::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 80px;
+    height: 18px;
+    background: repeating-linear-gradient(
+        90deg,
+        #3d2314,
+        #3d2314 19px,
+        #000 19px,
+        #000 20px
+    );
+    border: 1px solid #000;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.2);
+    border-radius: 2px;
+}
+
+/* Style the h1 as the brand logo printed on the plastic casing */
+h1 {
+    font-size: 13px;
+    color: #a0a5ab;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+    text-shadow: -1px -1px 0 rgba(0,0,0,0.8), 1px 1px 0 rgba(255,255,255,0.1);
+    max-width: 60%;
+    line-height: 1.2;
+}
+
+/* Style the labels as printed text above inputs */
+label {
+    display: block;
+    color: #8c9196;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-shadow: -1px -1px 0 rgba(0,0,0,0.8);
+}
+
+/* Style inputs to look like individual small LCD screens */
+input[type="number"] {
+    display: block;
+    width: 100%;
+    background-color: #8fa691;
+    color: #212822;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.1);
+    outline: none;
+    text-shadow: 1px 1px 0px rgba(162, 186, 164, 0.6);
+}
+
+input[type="number"]::placeholder {
+    color: rgba(33, 40, 34, 0.4);
+}
+
+/* Hide number spin buttons */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Style the button as a physical chunky key */
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, #4287f5 0%, #2b61bd 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 
+        inset 0 1px 0 rgba(255,255,255,0.4), 
+        0 4px 0 #183e80, 
+        0 5px 5px rgba(0,0,0,0.4);
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+    transition: all 0.05s ease;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 
+        inset 0 1px 0 rgba(255,255,255,0.4), 
+        0 0px 0 #183e80, 
+        0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Style the result box as the main LCD screen */
+.result-box {
+    background-color: #8fa691;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+    border: 10px solid #1a1c1e; /* Recessed bezel effect */
+}
+
+/* Subtle LCD grid overlay */
+.result-box::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+.result-box p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: #212822;
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0px rgba(162, 186, 164, 0.6);
+    margin: 0;
+}
+
+#triangleArea {
+    font-size: 38px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 5px;
+    display: block;
+    line-height: 1;
+}
